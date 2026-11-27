@@ -1,0 +1,174 @@
+---
+import { Picture } from 'astro:assets';
+import { copy, type Locale, links } from '../content.ts';
+import { lighthouse } from '../data/lighthouse.ts';
+import { workImages } from '../data/work-images.ts';
+import WallLabel from './WallLabel.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = copy[locale];
+const other = locale === 'pt' ? copy.en : copy.pt;
+const withMedia = c.work.filter((w) => (workImages[w.title] ?? []).length > 0);
+const textOnly = c.work.filter((w) => (workImages[w.title] ?? []).length === 0);
+const measured = lighthouse
+  ? new Intl.DateTimeFormat(c.lang, { dateStyle: 'long', timeZone: 'America/Sao_Paulo' }).format(
+      new Date(lighthouse.measuredAt)
+    )
+  : null;
+---
+
+<a class="skip" href="#conteudo">{c.skip}</a>
+<header class="top">
+  <a class="top-name" href={c.path} aria-current="page">Igor Beduin</a>
+  <nav aria-label={locale === 'pt' ? 'Seções' : 'Sections'}>
+    <ul>
+      <li><a href="#trabalhos">{c.nav.work}</a></li>
+      <li><a href="#experiencia">{c.nav.experience}</a></li>
+      <li><a href="#origens">{c.nav.origins}</a></li>
+      <li><a href="#contato">{c.nav.contact}</a></li>
+      <li><a href={other.path} hreflang={other.lang} lang={other.lang}>{c.nav.other}</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="hero" aria-labelledby="nome">
+    <h1 id="nome" class="hero-name">{c.hero.name}</h1>
+    <div class="hero-row">
+      <p class="hero-lede">{c.hero.lede}</p>
+      <aside class="label label-self" aria-label={locale === 'pt' ? 'Ficha técnica' : 'Wall label'}>
+        <p class="label-title">{c.hero.label.line1}</p>
+        <p>{c.hero.label.line2}</p>
+        <p>{c.hero.label.line3}</p>
+        <p class="label-medium">{c.hero.label.line4}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="trabalhos" class="block" aria-labelledby="trabalhos-t">
+    <div class="block-head">
+      <h2 id="trabalhos-t">{c.workTitle}</h2>
+      <p>{c.workIntro}</p>
+    </div>
+    <ol class="works">
+      {
+        withMedia.map((item) => (
+          <li class="work">
+            <div class="work-media">
+              {(workImages[item.title] ?? []).map((img) => (
+                <figure class="shot">
+                  <Picture
+                    src={img.src}
+                    alt={img.alt[locale]}
+                    formats={['avif', 'webp']}
+                    widths={[480, 800, 1200, 1600]}
+                    sizes="(min-width: 60rem) 56vw, 92vw"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              ))}
+            </div>
+            <WallLabel item={item} mediumWord={c.labelWords.medium} />
+          </li>
+        ))
+      }
+      <li>
+        <ul class="works-small">
+          {
+            textOnly.map((item) => (
+              <li>
+                <WallLabel item={item} mediumWord={c.labelWords.medium} />
+              </li>
+            ))
+          }
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="experiencia" class="block" aria-labelledby="experiencia-t">
+    <div class="block-head">
+      <h2 id="experiencia-t">{c.experienceTitle}</h2>
+      <p>{c.experienceIntro}</p>
+    </div>
+    <ol class="roles">
+      {
+        c.experience.map((r) => (
+          <li class="role">
+            <div class="role-head">
+              <h3>{r.org}</h3>
+              <p class="role-meta">
+                {r.role}
+                <br />
+                {r.period}
+              </p>
+            </div>
+            <div class="role-body">
+              <p class="role-context">{r.context}</p>
+              <ul>
+                {r.notes.map((n) => (
+                  <li>{n}</li>
+                ))}
+              </ul>
+              <p class="label-medium">
+                <span class="label-key">{c.labelWords.medium}.</span> {r.stack}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="origens" class="block" aria-labelledby="origens-t">
+    <div class="block-head">
+      <h2 id="origens-t">{c.originsTitle}</h2>
+      <p>{c.originsIntro}</p>
+    </div>
+    <ul class="origins">
+      {
+        c.origins.map((o) => (
+          <li>
+            <h3>{o.title}</h3>
+            <p class="origin-year">{o.year}</p>
+            <p>{o.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="contato" class="block contact" aria-labelledby="contato-t">
+    <h2 id="contato-t">{c.contactTitle}</h2>
+    <p>{c.contactText}</p>
+    <p class="contact-mail"><a href={`mailto:${c.contact.email}`}>{c.contact.email}</a></p>
+    <ul class="contact-links">
+      <li><a href={c.contact.cvHref}>{c.contact.cv}</a></li>
+      <li><a href={links.github} rel="me">{c.contact.github}</a></li>
+      <li><a href={links.linkedin} rel="me">{c.contact.linkedin}</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p>
+    {c.colophon.text}
+    {
+      lighthouse && measured && (
+        <>
+          {' '}
+          {c.colophon.measured} {measured}: Performance {lighthouse.scores.performance},
+          {locale === 'pt' ? ' Acessibilidade ' : ' Accessibility '}
+          {lighthouse.scores.accessibility}, Best Practices {lighthouse.scores['best-practices']},
+          SEO {lighthouse.scores.seo}.
+        </>
+      )
+    }
+  </p>
+  <p><a href={links.repo}>{c.colophon.repo}</a></p>
+</footer>

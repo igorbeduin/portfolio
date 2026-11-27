@@ -1,0 +1,42 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/cv-pdf.ts",
+    "preview": "wrangler dev --port 8788",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "astro check",
+    "lighthouse": "node scripts/lighthouse.ts",
+    "deploy": "wrangler deploy",
+    "check:contrast": "node scripts/contrast.ts",
+    "check": "biome check . && astro check && node scripts/contrast.ts"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "sharp": true,
+    "workerd": true,
+    "fsevents": false
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/sitemap": "3.7.6",
+    "@biomejs/biome": "2.6.9",
+    "@fontsource-variable/schibsted-grotesk": "5.3.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "astro": "7.4.13",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.6.0",
+    "sharp": "0.35.5",
+    "typescript": "6.0.3",
+    "wrangler": "4.169.0"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+lighthouse-reports/
+test-results/
+.env*
+.dev.vars*

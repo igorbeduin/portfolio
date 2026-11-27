@@ -1,0 +1,13 @@
+---
+import Cv from '../components/Cv.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  locale="pt"
+  paths={{ pt: '/cv/', en: '/en/cv/' }}
+  title="Currículo de Igor Beduin"
+  noindex
+>
+  <Cv locale="pt" />
+</Base>

@@ -1,0 +1,23 @@
+---
+import type { WallLabel } from '../content.ts';
+
+interface Props {
+  item: WallLabel;
+  mediumWord: string;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { item, mediumWord, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="label">
+  <Heading class="label-title"><cite>{item.title}</cite>, {item.year}</Heading>
+  <p class="label-what">{item.what}</p>
+  <p class="label-medium"><span class="label-key">{mediumWord}.</span> {item.medium}</p>
+  <ul class="label-notes">
+    {item.notes.map((n) => <li>{n}</li>)}
+  </ul>
+  {item.credit && <p class="label-credit">{item.credit}</p>}
+  {item.href && <p class="label-link"><a href={item.href}>{item.hrefLabel ?? item.href}</a></p>}
+</article>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base locale="pt" paths={{ pt: '/', en: '/en/' }} title="Página não encontrada" noindex>
+  <main class="block" id="conteudo">
+    <h1 class="hero-name">404</h1>
+    <p style="margin-top: 2rem">
+      Esta página não existe. <a href="/">Voltar ao início</a>.
+      <span lang="en">This page does not exist. <a href="/en/">Back to the start</a>.</span>
+    </p>
+  </main>
+</Base>

@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/schibsted-grotesk/index.css';
+import fontLatin from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { copy, type Locale, links } from '../content.ts';
+
+interface Props {
+  locale: Locale;
+  /** Caminho da página nesta língua e na outra (para canonical e hreflang). */
+  paths: { pt: string; en: string };
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { locale, paths, title, description, noindex = false } = Astro.props;
+const c = copy[locale];
+const site = Astro.site ?? new URL('https://igorbeduin.com');
+const canonical = new URL(paths[locale], site).href;
+const alt = {
+  pt: new URL(paths.pt, site).href,
+  en: new URL(paths.en, site).href,
+};
+const pageTitle = title ?? c.meta.title;
+const pageDescription = description ?? c.meta.description;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical,
+  inLanguage: c.lang,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Igor Beduin',
+    alternateName: 'Igor R. O. Beduin',
+    jobTitle: locale === 'pt' ? 'Engenheiro de front-end' : 'Front-end engineer',
+    description: pageDescription,
+    url: new URL('/', site).href,
+    email: `mailto:${c.contact.email}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Brasília', addressCountry: 'BR' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade de Brasília' },
+    knowsLanguage: ['pt-BR', 'en'],
+    sameAs: [links.github, links.linkedin],
+  },
+};
+---
+
+<!doctype html>
+<html lang={c.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="pt-BR" href={alt.pt} />
+          <link rel="alternate" hreflang="en" href={alt.en} />
+          <link rel="alternate" hreflang="x-default" href={alt.pt} />
+        </>
+      )
+    }
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#eceeea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'pt' ? 'en_US' : 'pt_BR'} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,247 @@
+---
+// Currículo em uma página A4. Usa o mesmo conteúdo do site (content.ts) e vira PDF no build
+// (scripts/cv-pdf.ts), para o site e o PDF nunca divergirem.
+import { copy, type Locale, links } from '../content.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = copy[locale];
+const pt = locale === 'pt';
+
+const t = pt
+  ? {
+      role: 'Engenheiro de front-end',
+      summary:
+        'Engenheiro de front-end com experiência em produção desde 2021, em empresas de pagamentos, saúde e gestão de contratos. Formado em Engenharia Mecatrônica pela UnB. Hoje também desenvolve sites sob medida, rápidos e acessíveis, para artistas, estúdios e projetos culturais.',
+      exp: 'Experiência',
+      projects: 'Projetos recentes',
+      education: 'Formação',
+      edu: 'Engenharia Mecatrônica, Universidade de Brasília, 2014 a 2021',
+      research: 'Pesquisa e projetos acadêmicos',
+      skills: 'Competências',
+      skillsList: [
+        'TypeScript e JavaScript, HTML, CSS',
+        'Angular, React, Astro, Web Components',
+        'Cloudflare Workers, Durable Objects, D1, R2',
+        'Testes com Vitest, Jest, Testing Library, Cypress e Playwright',
+        'Acessibilidade e desempenho web (Lighthouse, Core Web Vitals)',
+        'PHP, Python e C++',
+      ],
+      languages: 'Idiomas',
+      langList: ['Português nativo', 'Inglês avançado (TOEFL 101)', 'Espanhol e francês básicos'],
+    }
+  : {
+      role: 'Front-end engineer',
+      summary:
+        'Front-end engineer shipping to production since 2021 at payments, health and contract-management companies. Mechatronics Engineering degree from the University of Brasília. Also builds custom websites, fast and accessible, for artists, studios and cultural projects.',
+      exp: 'Experience',
+      projects: 'Recent projects',
+      education: 'Education',
+      edu: 'Mechatronics Engineering, University of Brasília, 2014 to 2021',
+      research: 'Research and academic projects',
+      skills: 'Skills',
+      skillsList: [
+        'TypeScript and JavaScript, HTML, CSS',
+        'Angular, React, Astro, Web Components',
+        'Cloudflare Workers, Durable Objects, D1, R2',
+        'Testing with Vitest, Jest, Testing Library, Cypress and Playwright',
+        'Web accessibility and performance (Lighthouse, Core Web Vitals)',
+        'PHP, Python and C++',
+      ],
+      languages: 'Languages',
+      langList: [
+        'Portuguese (native)',
+        'English, advanced (TOEFL 101)',
+        'Spanish and French, basic',
+      ],
+    };
+---
+
+<main class="cv" id="conteudo">
+  <header class="cv-head">
+    <h1>Igor Beduin</h1>
+    <p class="cv-role">{t.role}, Brasília</p>
+    <ul class="cv-contact">
+      <li><a href={`mailto:${c.contact.email}`}>{c.contact.email}</a></li>
+      <li><a href="https://igorbeduin.com">igorbeduin.com</a></li>
+      <li><a href={links.github}>github.com/igorbeduin</a></li>
+      <li><a href={links.linkedin}>linkedin.com/in/igorbeduin</a></li>
+    </ul>
+  </header>
+
+  <p class="cv-summary">{t.summary}</p>
+
+  <section>
+    <h2>{t.exp}</h2>
+    {
+      c.experience.map((r) => (
+        <article class="cv-item">
+          <h3>
+            {r.org}, {r.role}
+          </h3>
+          <p class="cv-meta">
+            {r.period}. {r.context}
+          </p>
+          <ul>
+            {r.notes.map((n) => (
+              <li>{n}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2>{t.projects}</h2>
+    {
+      c.work.map((w) => (
+        <article class="cv-item">
+          <h3>
+            {w.title}, {w.year}
+          </h3>
+          <p>
+            {w.what} {w.medium}
+          </p>
+        </article>
+      ))
+    }
+  </section>
+
+  <div class="cv-cols">
+    <section>
+      <h2>{t.education}</h2>
+      <p>{t.edu}</p>
+      <h2 class="cv-sub">{t.research}</h2>
+      <ul>
+        {
+          c.origins.map((o) => (
+            <li>
+              <strong>{o.title}</strong> ({o.year}). {o.text}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section>
+      <h2>{t.skills}</h2>
+      <ul>{t.skillsList.map((s) => <li>{s}</li>)}</ul>
+      <h2 class="cv-sub">{t.languages}</h2>
+      <ul>{t.langList.map((s) => <li>{s}</li>)}</ul>
+    </section>
+  </div>
+</main>
+
+<style>
+  .cv {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .cv h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .cv-role {
+    margin-top: 0.35rem;
+    font-size: 1.15rem;
+  }
+  .cv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.25rem;
+    margin-top: 0.6rem;
+  }
+  .cv-summary {
+    margin-top: 1.25rem;
+    max-width: 46rem;
+  }
+  .cv h2 {
+    margin-top: 1.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.05rem;
+    font-weight: 750;
+  }
+  .cv h2.cv-sub {
+    margin-top: 1rem;
+  }
+  .cv-item {
+    margin-top: 0.75rem;
+  }
+  .cv h3 {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .cv-meta {
+    color: var(--muted);
+  }
+  .cv ul {
+    margin-top: 0.3rem;
+  }
+  .cv li {
+    padding-left: 0.9em;
+    text-indent: -0.9em;
+  }
+  .cv li::before {
+    content: '- ';
+  }
+  .cv section > p {
+    margin-top: 0.4rem;
+  }
+  .cv-cols {
+    display: grid;
+    gap: 0 2rem;
+  }
+  @media (min-width: 44rem) {
+    .cv-cols {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+  @media print {
+    :global(body) {
+      background: #fff;
+    }
+    .cv {
+      max-width: none;
+      padding: 0;
+      font-size: 8.6pt;
+      line-height: 1.36;
+    }
+    .cv h1 {
+      font-size: 22pt;
+    }
+    .cv-role {
+      font-size: 11pt;
+    }
+    .cv h2 {
+      margin-top: 9pt;
+      font-size: 10pt;
+    }
+    .cv-item {
+      margin-top: 5pt;
+      break-inside: avoid;
+    }
+    .cv h3 {
+      font-size: 9pt;
+    }
+    .cv-cols {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .cv a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+  }
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+</style>

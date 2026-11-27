@@ -1,0 +1,17 @@
+// Worker só com Static Assets (sem script): serve o dist/ do build do Astro.
+// Deploy local pelo dono ou pelo agente com OK no chat:
+//   NODE_OPTIONS=--dns-result-order=ipv4first node_modules/.bin/wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "account_id": "370d5c101aea1e534bbffe2ef0c7850c",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "igorbeduin.com", "custom_domain": true }]
+}
