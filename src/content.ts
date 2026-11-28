@@ -102,30 +102,7 @@ export const copy: Record<Locale, Copy> = {
           'Site bilíngue, ambiente beta com promoção manual para produção e métricas de uso reais.',
           'Lighthouse no celular com Acessibilidade 100 e SEO 100.',
         ],
-        credit: 'Design de Gabi no Figma, desenvolvimento de Igor. Em beta fechado.',
-      },
-      {
-        title: 'trama',
-        year: '2026',
-        what: 'Painel ao vivo do grafo de tarefas de um projeto no GitHub.',
-        medium:
-          'Cloudflare Workers, Durable Objects com WebSocket, Cytoscape, Cron. Ferramenta interna, código privado.',
-        notes: [
-          'Mostra em tempo real quais tarefas bloqueiam quais, e qual é a próxima da fila.',
-          'Um relógio na borda acorda um agente de IA só quando há trabalho, e ele executa as tarefas com testes e revisão.',
-        ],
-        credit: 'Usado no desenvolvimento do gabi.archive.',
-      },
-      {
-        title: 'alfred',
-        year: '2026',
-        what: 'Bot do Telegram que transforma um encontro combinado na conversa em evento do Google Agenda.',
-        medium: 'Cloudflare Workers, Durable Objects, Gemini, API do Google Agenda.',
-        notes: [
-          'Lê a mensagem, extrai data, hora e lugar, e devolve um link do evento e um arquivo .ics.',
-          'O estado de cada conversa fica num Durable Object, escolhido depois que a revisão encontrou condições de corrida.',
-        ],
-        credit: 'Em produção, uso pessoal.',
+        credit: 'Design de Gabi no Figma, desenvolvimento de Igor.',
       },
     ],
     experienceTitle: 'Experiência',
@@ -255,30 +232,7 @@ export const copy: Record<Locale, Copy> = {
           'Bilingual site, beta environment with manual promotion to production, and real usage metrics.',
           'Mobile Lighthouse with Accessibility 100 and SEO 100.',
         ],
-        credit: 'Design by Gabi in Figma, development by Igor. In closed beta.',
-      },
-      {
-        title: 'trama',
-        year: '2026',
-        what: 'Live dashboard of a GitHub project’s task graph.',
-        medium:
-          'Cloudflare Workers, Durable Objects with WebSocket, Cytoscape, Cron. Internal tool, private code.',
-        notes: [
-          'Shows in real time which tasks block which, and which one is next in the queue.',
-          'A clock at the edge wakes an AI agent only when there is work, and it carries out the tasks with tests and review.',
-        ],
-        credit: 'Used to build gabi.archive.',
-      },
-      {
-        title: 'alfred',
-        year: '2026',
-        what: 'Telegram bot that turns a meeting agreed in chat into a Google Calendar event.',
-        medium: 'Cloudflare Workers, Durable Objects, Gemini, Google Calendar API.',
-        notes: [
-          'Reads the message, extracts date, time and place, and replies with an event link and an .ics file.',
-          'Each conversation’s state lives in a Durable Object, chosen after review found race conditions.',
-        ],
-        credit: 'In production, personal use.',
+        credit: 'Design by Gabi in Figma, development by Igor.',
       },
     ],
     experienceTitle: 'Experience',

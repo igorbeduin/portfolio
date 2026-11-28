@@ -77,17 +77,19 @@ const measured = lighthouse
           </li>
         ))
       }
-      <li>
-        <ul class="works-small">
-          {
-            textOnly.map((item) => (
-              <li>
-                <WallLabel item={item} mediumWord={c.labelWords.medium} />
-              </li>
-            ))
-          }
-        </ul>
-      </li>
+      {
+        textOnly.length > 0 && (
+          <li>
+            <ul class="works-small">
+              {textOnly.map((item) => (
+                <li>
+                  <WallLabel item={item} mediumWord={c.labelWords.medium} />
+                </li>
+              ))}
+            </ul>
+          </li>
+        )
+      }
     </ol>
   </section>
 
