@@ -104,6 +104,22 @@ export const copy: Record<Locale, Copy> = {
         ],
         credit: 'Design de Gabi no Figma, desenvolvimento de Igor.',
       },
+      {
+        // Texto tirado do estudo de caso aprovado pelo Igor em 02/12/2026 (PORT-25).
+        title: 'trama',
+        year: '2026',
+        what: 'Painel ao vivo do grafo de issues do GitHub, feito para acompanhar um agente autônomo.',
+        medium:
+          'Cloudflare Workers, Durable Objects, WebSocket, API GraphQL do GitHub, TypeScript e SVG.',
+        notes: [
+          'Toda requisição passa pela validação do token do Cloudflare Access antes de qualquer outra coisa.',
+          'Consulta o GitHub só enquanto alguém está olhando.',
+          'Quando o grafo muda, manda a versão nova pelo WebSocket para todas as abas abertas.',
+        ],
+        credit: 'Em uso desde outubro de 2026. Código privado, demo pública.',
+        href: '/projetos/trama/',
+        hrefLabel: 'Ler o estudo de caso',
+      },
     ],
     experienceTitle: 'Experiência',
     experienceIntro:
@@ -233,6 +249,22 @@ export const copy: Record<Locale, Copy> = {
           'Mobile Lighthouse with Accessibility 100 and SEO 100.',
         ],
         credit: 'Design by Gabi in Figma, development by Igor.',
+      },
+      {
+        // Text taken from the case study the owner approved on 2026-12-02 (PORT-25).
+        title: 'trama',
+        year: '2026',
+        what: 'Live dashboard of the GitHub issue graph, built to follow an autonomous agent.',
+        medium:
+          'Cloudflare Workers, Durable Objects, WebSocket, GitHub GraphQL API, TypeScript and SVG.',
+        notes: [
+          'Every request goes through the Cloudflare Access token check before anything else.',
+          'Queries GitHub only while someone is watching.',
+          'When the graph changes, it pushes the new version over the WebSocket to every open tab.',
+        ],
+        credit: 'In use since October 2026. Private code, public demo.',
+        href: '/en/projects/trama/',
+        hrefLabel: 'Read the case study',
       },
     ],
     experienceTitle: 'Experience',
