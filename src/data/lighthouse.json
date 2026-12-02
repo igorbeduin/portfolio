@@ -1,6 +1,6 @@
 {
   "result": {
-    "measuredAt": "2026-11-27T23:13:22.258Z",
+    "measuredAt": "2026-12-02T13:55:08.870Z",
     "scores": {
       "performance": 100,
       "accessibility": 100,
@@ -28,6 +28,30 @@
       "seo": 100
     },
     "en-desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "projetostrama-mobile": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "projetostrama-desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "enprojectstrama-mobile": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "enprojectstrama-desktop": {
       "performance": 100,
       "accessibility": 100,
       "best-practices": 100,

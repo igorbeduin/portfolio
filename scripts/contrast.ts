@@ -16,6 +16,8 @@ const pairs: [string, string, string, number][] = [
   ['muted on paper', '#4b5567', '#ffffff', 4.5],
   ['accent on wall', '#2343b8', '#eceeea', 4.5],
   ['accent on paper', '#2343b8', '#ffffff', 4.5],
+  ['paper on accent (botão)', '#ffffff', '#2343b8', 4.5],
+  ['paper on ink (botão em hover)', '#ffffff', '#16264a', 4.5],
 ];
 let fail = false;
 for (const [name, fg, bg, min] of pairs) {

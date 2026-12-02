@@ -22,7 +22,7 @@ const server = await serve('dist', PORT);
 const stopServer = () => server.close();
 
 // Páginas medidas: as duas línguas da home. O resumo da home pt (mobile) vai para o rodapé.
-const PAGES = ['/', '/en/'];
+const PAGES = ['/', '/en/', '/projetos/trama/', '/en/projects/trama/'];
 const summary: Record<string, unknown> = {};
 
 let failed = false;
