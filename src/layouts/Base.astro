@@ -11,9 +11,23 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** og:image absoluto (páginas de case). */
+  image?: string;
+  /** JSON-LD próprio da página; sem ele, vale o ProfilePage do Igor. */
+  jsonLd?: Record<string, unknown>;
+  ogType?: string;
 }
 
-const { locale, paths, title, description, noindex = false } = Astro.props;
+const {
+  locale,
+  paths,
+  title,
+  description,
+  noindex = false,
+  image,
+  jsonLd: pageJsonLd,
+  ogType = 'profile',
+} = Astro.props;
 const c = copy[locale];
 const site = Astro.site ?? new URL('https://igorbeduin.com');
 const canonical = new URL(paths[locale], site).href;
@@ -24,7 +38,7 @@ const alt = {
 const pageTitle = title ?? c.meta.title;
 const pageDescription = description ?? c.meta.description;
 
-const jsonLd = {
+const jsonLd = pageJsonLd ?? {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   url: canonical,
@@ -66,13 +80,14 @@ const jsonLd = {
     <meta name="theme-color" content="#eceeea" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={locale === 'pt' ? 'pt_BR' : 'en_US'} />
     <meta property="og:locale:alternate" content={locale === 'pt' ? 'en_US' : 'pt_BR'} />
-    <meta name="twitter:card" content="summary" />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>

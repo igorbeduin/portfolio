@@ -1,0 +1,217 @@
+---
+// Estudo de caso do trama (PORT-25). Página avulsa no visual do site no ar: parede, etiquetas
+// brancas e nenhum JavaScript. O vídeo é o <video> nativo com preload="none": nada baixa antes
+// do clique e nada toca sozinho, então vale também para quem prefere menos movimento.
+import { getImage, Picture } from 'astro:assets';
+import grafoMobile from '../assets/trama/grafo-390.png';
+import grafoDesktop from '../assets/trama/grafo-1440.png';
+import painelDesktop from '../assets/trama/painel-1440.png';
+import posterSrc from '../assets/trama/poster.png';
+import videoUrl from '../assets/trama/trama-demo.mp4?url';
+import { caseTrama, type Locale, tramaDemo } from '../content.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = caseTrama[locale];
+const other = locale === 'pt' ? caseTrama.en : caseTrama.pt;
+const home = locale === 'pt' ? '/' : '/en/';
+const poster = await getImage({ src: posterSrc, format: 'webp', width: 960, quality: 70 });
+---
+
+<a class="skip" href="#conteudo">{c.skip}</a>
+<header class="top">
+  <a class="top-name" href={home}>Igor Beduin</a>
+  <nav aria-label={c.nav.sections}>
+    <ul>
+      <li><a href={home}>{c.nav.home}</a></li>
+      <li><a href={tramaDemo}>{c.nav.demo}</a></li>
+      <li><a href={other.path} hreflang={other.lang} lang={other.lang}>{c.nav.other}</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="case-title">
+    <h1 id="case-title" class="case-title">{c.title}</h1>
+    <div class="case-hero-row">
+      <div class="case-intro">
+        <p class="hero-lede">{c.lede}</p>
+        <p class="case-cta"><a class="button" href={tramaDemo}>{c.demo.label}</a></p>
+        <p class="case-note">{c.demo.note}</p>
+      </div>
+      <aside class="label case-label" aria-label={locale === 'pt' ? 'Ficha técnica' : 'Wall label'}>
+        <p class="label-title"><cite>{c.title}</cite>, {c.label.year}</p>
+        <p class="label-what">{c.label.what}</p>
+        <p class="label-medium"><span class="label-key">{c.labelWords.medium}.</span> {c.label.medium}</p>
+        <p class="label-medium"><span class="label-key">{c.labelWords.state}.</span> {c.label.state}</p>
+      </aside>
+    </div>
+  </section>
+
+  <figure class="case-video">
+    <video
+      controls
+      muted
+      playsinline
+      preload="none"
+      poster={poster.src}
+      width="1280"
+      height="800"
+      aria-describedby="video-legenda"
+    >
+      <source src={videoUrl} type="video/mp4" />
+      <p>{c.video.fallback} <a href={tramaDemo}>{c.demo.label}</a></p>
+    </video>
+    <figcaption id="video-legenda">{c.video.caption}</figcaption>
+    <details class="case-details">
+      <summary>{c.video.summary}</summary>
+      <ol>
+        {c.video.steps.map((s) => <li>{s}</li>)}
+      </ol>
+    </details>
+  </figure>
+
+  <section class="block case-block case-text" aria-labelledby="problema-t">
+    <h2 id="problema-t">{c.problem.title}</h2>
+    {c.problem.paragraphs.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section class="block case-block" aria-labelledby="arquitetura-t">
+    <div class="block-head">
+      <h2 id="arquitetura-t">{c.arch.title}</h2>
+      <p>{c.arch.intro}</p>
+    </div>
+    <ol class="flow" aria-label={c.arch.flowLabel}>
+      {
+        c.arch.flow.map((step) => (
+          <li class="flow-step">
+            <h3>{step.name}</h3>
+            <p>{step.role}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="flow-note">{c.arch.flowNote}</p>
+    <h3 class="case-subtitle">{c.arch.decisionsTitle}</h3>
+    <ul class="decisions">
+      {
+        c.arch.decisions.map((d) => (
+          <li>
+            <p class="decision-choice">{d.choice}</p>
+            <p>{d.why}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block case-block" aria-labelledby="seguranca-t">
+    <div class="block-head">
+      <h2 id="seguranca-t">{c.security.title}</h2>
+      <p>{c.security.intro}</p>
+    </div>
+    <ul class="rules">
+      {
+        c.security.items.map((r) => (
+          <li>
+            <strong>{r.rule}</strong> {r.detail}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block case-block" aria-labelledby="agente-t">
+    <div class="block-head">
+      <h2 id="agente-t">{c.agent.title}</h2>
+      <p>{c.agent.intro}</p>
+    </div>
+    <ol class="flow" aria-label={c.agent.flowLabel}>
+      {
+        c.agent.flow.map((step) => (
+          <li class="flow-step">
+            <h3>{step.name}</h3>
+            <p>{step.role}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <ul class="case-notes">
+      {c.agent.notes.map((n) => <li>{n}</li>)}
+    </ul>
+  </section>
+
+  <section class="block case-block" aria-labelledby="numeros-t">
+    <div class="block-head">
+      <h2 id="numeros-t">{c.numbers.title}</h2>
+      <p>{c.numbers.intro}</p>
+    </div>
+    <dl class="numbers">
+      {
+        c.numbers.items.map((n) => (
+          <div>
+            <dt>{n.label}</dt>
+            <dd>{n.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="block case-block" aria-labelledby="telas-t">
+    <div class="block-head">
+      <h2 id="telas-t">{c.gallery.title}</h2>
+      <p>{c.gallery.banner}</p>
+    </div>
+    <div class="case-gallery">
+      <figure class="shot shot-wide">
+        <Picture
+          src={grafoDesktop}
+          alt={c.shots.grafo}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200, 1440]}
+          sizes="(min-width: 60rem) 64vw, 92vw"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{c.captions.grafo}</figcaption>
+      </figure>
+      <figure class="shot">
+        <Picture
+          src={painelDesktop}
+          alt={c.shots.painel}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200, 1440]}
+          sizes="(min-width: 60rem) 64vw, 92vw"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{c.captions.painel}</figcaption>
+      </figure>
+      <figure class="shot shot-phone">
+        <Picture
+          src={grafoMobile}
+          alt={c.shots.mobile}
+          formats={['avif', 'webp']}
+          widths={[390, 780]}
+          sizes="(min-width: 60rem) 20rem, 70vw"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{c.captions.mobile}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block case-block case-text" aria-labelledby="codigo-t">
+    <h2 id="codigo-t">{c.closing.title}</h2>
+    <p>{c.closing.text}</p>
+    <ul class="contact-links">
+      <li><a href={tramaDemo}>{c.demo.label}</a></li>
+      <li><a href={home}>{c.closing.back}</a></li>
+    </ul>
+  </section>
+</main>

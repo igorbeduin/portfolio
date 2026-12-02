@@ -1,0 +1,21 @@
+---
+import CaseTrama from '../../../components/CaseTrama.astro';
+import { caseTrama } from '../../../content.ts';
+import { caseJsonLd, caseOgImage } from '../../../data/case-trama.ts';
+import Base from '../../../layouts/Base.astro';
+
+const c = caseTrama.en;
+const image = await caseOgImage(Astro.site);
+---
+
+<Base
+  locale="en"
+  paths={{ pt: caseTrama.pt.path, en: caseTrama.en.path }}
+  title={c.meta.title}
+  description={c.meta.description}
+  image={image}
+  ogType="article"
+  jsonLd={caseJsonLd('en', Astro.site)}
+>
+  <CaseTrama locale="en" />
+</Base>

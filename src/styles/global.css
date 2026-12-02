@@ -470,3 +470,316 @@ a:hover {
 .colophon > * {
   max-width: 60rem;
 }
+
+/* Estudo de caso (trama). Mesmo vocabulário da home: parede, etiquetas brancas, sem raio. */
+.case-hero {
+  padding: var(--s-7) var(--gutter) var(--s-8);
+}
+
+.case-title {
+  font-size: clamp(3.2rem, 1rem + 9vw, 9rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  margin-left: -0.04em;
+}
+
+.case-hero-row {
+  display: grid;
+  gap: var(--s-7);
+  margin-top: var(--s-7);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .case-hero-row {
+    grid-template-columns: minmax(0, 38rem) minmax(0, 22rem);
+    justify-content: space-between;
+  }
+}
+
+.case-intro > * + * {
+  margin-top: var(--s-5);
+}
+
+.case-note {
+  color: var(--muted);
+  font-size: var(--step--1);
+  max-width: 34rem;
+}
+
+.button {
+  display: inline-block;
+  padding: var(--s-3) var(--s-5);
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+}
+
+.case-label .label-medium + .label-medium {
+  margin-top: var(--s-3);
+}
+
+.case-video {
+  padding: 0 var(--gutter) var(--s-9);
+}
+
+.case-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  background: var(--paper);
+  box-shadow: var(--label-shadow);
+}
+
+.case-video figcaption,
+.shot figcaption {
+  margin-top: var(--s-3);
+  color: var(--muted);
+  font-size: var(--step--1);
+  max-width: 44rem;
+}
+
+.case-details {
+  margin-top: var(--s-3);
+  font-size: var(--step--1);
+  max-width: 44rem;
+}
+
+.case-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding-block: var(--s-2);
+}
+
+.case-details ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+
+.case-details li + li {
+  margin-top: var(--s-2);
+}
+
+.case-text > * + * {
+  margin-top: var(--s-4);
+}
+
+.case-text > p {
+  max-width: 42rem;
+}
+
+.case-text h2,
+.case-subtitle {
+  font-size: var(--step-2);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.case-text h2 {
+  margin-bottom: var(--s-5);
+}
+
+.case-subtitle {
+  font-size: var(--step-1);
+  margin: var(--s-8) 0 var(--s-5);
+}
+
+/* Diagrama em HTML: caixas em sequência, com setas desenhadas em CSS (sem texto). */
+.flow {
+  display: grid;
+  gap: var(--s-6);
+  counter-reset: flow;
+}
+
+@media (min-width: 64rem) {
+  .flow {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+}
+
+.flow-step {
+  position: relative;
+  background: var(--paper);
+  box-shadow: var(--label-shadow);
+  padding: var(--s-4) var(--s-4) var(--s-5);
+  font-size: var(--step--1);
+  counter-increment: flow;
+}
+
+.flow-step h3 {
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.flow-step h3::before {
+  content: counter(flow) ". ";
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.flow-step p {
+  margin-top: var(--s-2);
+  color: var(--muted);
+}
+
+/* Seta para baixo no celular, para a direita no desktop. */
+.flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: var(--s-5);
+  bottom: calc(-1 * var(--s-6) + 0.35rem);
+  border: 0.45rem solid transparent;
+  border-top: 0.6rem solid var(--accent);
+  border-bottom-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .flow-step:not(:last-child)::after {
+    left: auto;
+    bottom: auto;
+    right: calc(-1 * var(--s-6) + 0.55rem);
+    top: var(--s-5);
+    border: 0.45rem solid transparent;
+    border-left: 0.6rem solid var(--accent);
+    border-right-width: 0;
+  }
+}
+
+.flow-note {
+  margin-top: var(--s-6);
+  max-width: 44rem;
+}
+
+.decisions {
+  display: grid;
+  gap: var(--s-6) var(--s-8);
+  max-width: 72rem;
+}
+
+@media (min-width: 52rem) {
+  .decisions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.decisions li > * + * {
+  margin-top: var(--s-2);
+}
+
+.decision-choice {
+  font-weight: 700;
+}
+
+.decisions li p:last-child {
+  color: var(--muted);
+}
+
+.rules,
+.case-notes {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 46rem;
+}
+
+.rules li {
+  padding-left: var(--s-4);
+  border-left: 3px solid var(--rule);
+}
+
+.case-notes {
+  margin-top: var(--s-7);
+}
+
+.case-notes li {
+  padding-left: 1.1em;
+  text-indent: -1.1em;
+}
+
+.case-notes li::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 1px;
+  margin-right: 0.65em;
+  vertical-align: 0.3em;
+  background: currentColor;
+}
+
+.numbers {
+  display: grid;
+  gap: var(--s-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  max-width: 72rem;
+}
+
+.numbers div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+/* O número vem primeiro na tela; no HTML o rótulo (dt) vem antes, como pede o dl. */
+.numbers dd {
+  order: -1;
+}
+
+.numbers dd {
+  margin: 0;
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.numbers dt {
+  color: var(--muted);
+  font-size: var(--step--1);
+  max-width: 16rem;
+}
+
+.case-gallery {
+  display: grid;
+  gap: var(--s-7) var(--s-6);
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .case-gallery {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  }
+
+  .case-gallery .shot-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.case-gallery .shot {
+  background: none;
+  box-shadow: none;
+}
+
+.case-gallery .shot img {
+  background: var(--paper);
+  box-shadow: var(--label-shadow);
+}
+
+.shot-phone {
+  max-width: 20rem;
+}
+
+/* Seções do case abaixo da dobra: o navegador só calcula estilo, layout e pintura quando
+   chegam perto da tela (medido: sem isso, o celular simulado gastava 0,6 s em cada etapa). */
+.case-block {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+}
